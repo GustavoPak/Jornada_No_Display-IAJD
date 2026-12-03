@@ -139,71 +139,94 @@ public class IniciarMinigameUnity : MonoBehaviour
         Debug.Log("Menu fechado. Retornando ao laboratório.");
     }
 
+    private Texture2D sirene;
+    private GUIStyle tituloMenu, tituloJogo, legenda, acao;
+
+    private static GUIStyle Texto(int tamanho, FontStyle peso, Color cor)
+    {
+        var estilo = new GUIStyle(GUI.skin.label);
+        estilo.fontSize = tamanho;
+        estilo.fontStyle = peso;
+        estilo.normal.textColor = cor;
+        estilo.alignment = TextAnchor.MiddleLeft;
+        return estilo;
+    }
+
+    private static void Bloco(Rect area, Color cor)
+    {
+        var anterior = GUI.color;
+        GUI.color = cor;
+        GUI.DrawTexture(area, Texture2D.whiteTexture);
+        GUI.color = anterior;
+    }
+
     private void OnGUI()
     {
         if (!menuAberto || jogo != null)
             return;
 
-        float largura = 520;
-        float altura = 360;
-
-        Rect painel = new Rect(
-            (Screen.width - largura) / 2,
-            (Screen.height - altura) / 2,
-            largura,
-            altura
-        );
-
-        GUI.Box(painel, "");
-
-        GUI.Label(
-            new Rect(painel.x + 20, painel.y + 20, 480, 45),
-            "CENTRAL DE MINIGAMES"
-        );
-
-        GUI.Label(
-            new Rect(painel.x + 20, painel.y + 65, 480, 30),
-            "Escolha uma atividade:"
-        );
-
-        float posicaoY = painel.y + 115;
-
-        foreach (MinigameDisponivel minigame in minigamesDisponiveis)
+        if (tituloMenu == null)
         {
-            string nome = minigame.ToString().Replace("_", " ");
+            tituloMenu = Texto(32, FontStyle.Bold, Color.white);
+            tituloJogo = Texto(22, FontStyle.Bold, Color.white);
+            legenda = Texto(14, FontStyle.Normal, new Color32(192, 211, 219, 255));
+            acao = Texto(15, FontStyle.Bold, new Color32(16, 34, 41, 255));
+            acao.alignment = TextAnchor.MiddleCenter;
+            sirene = Resources.Load<Texture2D>("PanicoNoDisplay/art/cutscene/alarm_siren");
+        }
 
-            if (GUI.Button(
-                new Rect(painel.x + 40, posicaoY, 440, 55),
-                nome))
+        const float largura = 572;
+        float altura = 148 + 90 * Mathf.Max(1, minigamesDisponiveis.Count);
+        float escala = Mathf.Min(Screen.width / (largura + 48), Screen.height / (altura + 48), 1.5f);
+        Bloco(new Rect(0, 0, Screen.width, Screen.height), new Color(0.02f, 0.04f, 0.07f, 0.78f));
+        var matriz = GUI.matrix;
+        GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - largura * escala) / 2,
+            (Screen.height - altura * escala) / 2, 0), Quaternion.identity, Vector3.one * escala);
+        var menta = new Color32(110, 239, 194, 255);
+        Bloco(new Rect(0, 0, largura, altura), new Color32(17, 34, 45, 255));
+        Bloco(new Rect(0, 0, largura, 4), menta);
+        GUI.Label(new Rect(24, 20, 510, 48), "Biblioteca de jogos", tituloMenu);
+
+        float y = 82;
+        foreach (var minigame in minigamesDisponiveis)
+        {
+            bool pac = minigame == MinigameDisponivel.PAC_CODE;
+            var destaque = pac ? new Color32(255, 209, 101, 255) : new Color32(255, 153, 146, 255);
+            var area = new Rect(24, y, largura - 48, 78);
+            bool sobre = area.Contains(Event.current.mousePosition);
+            Bloco(area, sobre ? new Color32(48, 77, 85, 255) : new Color32(31, 52, 64, 255));
+            Bloco(new Rect(24, y, 4, 78), destaque);
+            Bloco(new Rect(39, y + 9, 60, 60), new Color32(15, 29, 42, 255));
+            if (pac)
             {
-                switch (minigame)
-                {
-                    case MinigameDisponivel.PAC_CODE:
-                        IniciarPACCode();
-                        break;
-
-                    case MinigameDisponivel.PANICO_NO_LABORATORIO:
-                        // Versão completa (Assets/MiniGames/PanicoNoDisplay)
-                        IniciarPanicoNoDisplay();
-                        break;
-                }
+                Bloco(new Rect(48, y + 21, 38, 4), destaque);
+                Bloco(new Rect(48, y + 21, 4, 29), destaque);
+                Bloco(new Rect(61, y + 36, 27, 4), destaque);
+                for (int i = 0; i < 3; i++)
+                    Bloco(new Rect(61 + 11 * i, y + 51, 4, 4), destaque);
             }
+            else if (sirene != null)
+                GUI.DrawTexture(new Rect(42, y + 12, 54, 54), sirene, ScaleMode.ScaleToFit);
 
-            posicaoY += 70;
+            GUI.Label(new Rect(115, y + 9, 290, 34), pac ? "PAC-CODE" : "Pânico no Display", tituloJogo);
+            GUI.Label(new Rect(115, y + 42, 290, 25), pac ? "Labirinto" : "Corrida de obstáculos", legenda);
+            Bloco(new Rect(444, y + 22, 84, 34), sobre ? Color.white : destaque);
+            GUI.Label(new Rect(444, y + 22, 84, 34), "Jogar", acao);
+            if (GUI.Button(area, GUIContent.none, GUIStyle.none))
+            {
+                if (pac)
+                    IniciarPACCode();
+                else
+                    IniciarPanicoNoDisplay();
+            }
+            y += 90;
         }
-
         if (minigamesDisponiveis.Count == 0)
-        {
-            GUI.Label(
-                new Rect(painel.x + 40, posicaoY, 440, 40),
-                "Nenhum minigame disponível."
-            );
-        }
+            GUI.Label(new Rect(24, y, 500, 60), "Nenhum jogo disponível neste computador.", legenda);
 
-        GUI.Label(
-            new Rect(painel.x + 20, painel.y + altura - 45, 480, 30),
-            "ESC - Voltar ao laboratório"
-        );
+        if (GUI.Button(new Rect(24, altura - 50, 230, 32), "ESC   Voltar ao laboratório", legenda))
+            FecharMenu();
+        GUI.matrix = matriz;
     }
 
     private void OnDisable()
