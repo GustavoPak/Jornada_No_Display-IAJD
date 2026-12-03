@@ -1,7 +1,7 @@
 Library: C:\Users\gutsk\OneDrive\Documentos\Projetos\Jornada_No_Display\Temp\BurstOutput\Data\Plugins\lib_burst_generated
 --platform=Wasm
 --minimum-os-version=
---backend=burst-llvm-19
+--backend=burst-llvm-21
 --target=WASM32
 --global-safety-checks-setting=Off
 --meta-data-generation=False
@@ -20,7 +20,7 @@ Library: C:\Users\gutsk\OneDrive\Documentos\Projetos\Jornada_No_Display\Temp\Bur
 --method=Unity.Jobs.IJobForExtensions+ForJobStruct`1[[UnityEngine.Rendering.Universal.TilingJob, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(UnityEngine.Rendering.Universal.TilingJob&, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)--a6f5259e22ed809ef3937424c4bd686d
 --platform=Wasm
 --minimum-os-version=
---backend=burst-llvm-19
+--backend=burst-llvm-21
 --target=WASM32
 --global-safety-checks-setting=Off
 --disable-safety-checks
@@ -41,7 +41,7 @@ Library: C:\Users\gutsk\OneDrive\Documentos\Projetos\Jornada_No_Display\Temp\Bur
 --method=Unity.Jobs.IJobForExtensions+ForJobStruct`1[[UnityEngine.Rendering.Universal.TileRangeExpansionJob, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(UnityEngine.Rendering.Universal.TileRangeExpansionJob&, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)--adceb2156d08d59afc9749dc2521fd2b
 --platform=Wasm
 --minimum-os-version=
---backend=burst-llvm-19
+--backend=burst-llvm-21
 --target=WASM32
 --global-safety-checks-setting=Off
 --meta-data-generation=False
