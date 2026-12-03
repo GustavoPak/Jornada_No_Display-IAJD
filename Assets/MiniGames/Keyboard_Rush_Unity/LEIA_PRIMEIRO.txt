@@ -1,0 +1,7 @@
+KEYBOARD RUSH - MIGRACAO UNITY
+1. Faça backup. Copie Assets/MiniGames/KeyboardRush para Assets/MiniGames do projeto.
+2. Substitua o conteúdo do IniciarMinigameUnity.cs existente pelo arquivo em Integracao. Não crie uma segunda classe nem apague o .meta existente. Base: launcher do PAC-CODE V6 corrigido. Se tiver mudanças locais, mescle-as.
+3. No Inspector do computador, em Minigames deste computador, adicione KEYBOARD_RUSH à lista. Preserve as opções existentes. O enum mantém os valores antigos.
+4. Play: E no computador, escolha KEYBOARD RUSH, Enter para começar. Digite a palavra, Backspace corrige. Enter reinicia na tela final. ESC volta ao menu interno e outro ESC volta à central; mais um ESC retorna ao laboratório. ESC durante a partida cancela a rodada (adaptação).
+5. Requer Input System (já usado pelo launcher), PACCodeGame e PanicoNoDisplayLauncher existentes. Não exige cena, câmera, Canvas ou prefab novos. Cronômetro usa tempo não escalado. Áudios WAV originais em Resources. Não há recompensa econômica adicionada.
+6. Teste no Editor: 60 segundos, 100 pontos por acerto, áudio, retorno, reabertura e os outros minigames. A fonte padrão Unity aproxima a fonte GameMaker. Não foi compilado nem executado no Editor neste ambiente. Time.timeScale não bloqueia scripts do laboratório que usam Update sem verificar pausa; caso existam, ajuste seus controles para respeitar a pausa.
