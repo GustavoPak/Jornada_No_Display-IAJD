@@ -1223,6 +1223,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4e07d9f23e600893ac1eda4dfd230d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IniciarMinigameUnity
+  jogador: {fileID: 0}
+  distanciaInteracao: 10
+  minigamesDisponiveis: 00000000
 --- !u!114 &450917681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3584,6 +3587,84 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1511906723}
   m_CullTransparentMesh: 1
+--- !u!1001 &1605958020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6689036041284674117, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_Name
+      value: PcProjetos
+      objectReference: {fileID: 0}
+    - target: {fileID: -6689036041284674117, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75251
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75251
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75251
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.182
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.209
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -18.714
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.49793822
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.49793822
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5020534
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.50205326
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90.472
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -5645937942226959685, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+--- !u!1 &1605958021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+  m_PrefabInstance: {fileID: 1605958020}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1619251881
 GameObject:
   m_ObjectHideFlags: 0
@@ -4118,6 +4199,7 @@ MonoBehaviour:
   skillCheck: {fileID: 918499906}
   playerWallet: {fileID: 0}
   avisoTarefa: {fileID: 0}
+  computadorConsertado: {fileID: 0}
   recompensa: 100
   progresso: 0
   progressoMaximo: 100
@@ -4486,6 +4568,8 @@ MonoBehaviour:
   skillCheck: {fileID: 918499906}
   playerWallet: {fileID: 1780424798}
   avisoTarefa: {fileID: 2005001100}
+  placaMae: {fileID: 1770521708}
+  computadorConsertado: {fileID: 1605958021}
   recompensa: 100
   progresso: 0
   progressoMaximo: 100
@@ -5873,3 +5957,4 @@ SceneRoots:
   - {fileID: 2005001002}
   - {fileID: 2005001202}
   - {fileID: 2005001212}
+  - {fileID: 1605958020}

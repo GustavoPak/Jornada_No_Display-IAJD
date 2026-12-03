@@ -8,6 +8,8 @@ public class MotherboardRepair : MonoBehaviour
 
     public PlayerWallet playerWallet;
     [SerializeField] private GameObject avisoTarefa;
+    [SerializeField] private GameObject placaMae;
+    [SerializeField] private GameObject computadorConsertado;
     public int recompensa = 100;
 
     public float progresso = 0f;
@@ -21,6 +23,8 @@ public class MotherboardRepair : MonoBehaviour
 
     void Start()
     {
+        if (computadorConsertado != null)
+            computadorConsertado.SetActive(false);
     }
 
     void Update()
@@ -91,6 +95,15 @@ public class MotherboardRepair : MonoBehaviour
 
         if (avisoTarefa != null)
             avisoTarefa.SetActive(false);
+
+        if (computadorConsertado != null)
+        {
+            if (placaMae != null)
+                placaMae.SetActive(false);
+
+            // O gerenciador do desafio segue ativo mesmo após esconder a placa.
+            skillCheck.StartCoroutine(AnimacaoAparecimento.Executar(computadorConsertado));
+        }
     }
 
     private void OnTriggerEnter(Collider other)
