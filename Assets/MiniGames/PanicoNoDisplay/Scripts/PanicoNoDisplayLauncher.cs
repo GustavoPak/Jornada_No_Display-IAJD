@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5,30 +6,27 @@ using UnityEngine.SceneManagement;
 namespace PanicoNoDisplay
 {
     /// <summary>
-    /// Abre e fecha o minijogo "Pânico no Display" dentro do jogo principal.
-    ///
-    /// Ao abrir: guarda o estado do jogo principal, desativa os objetos das cenas carregadas
-    /// (nada é descarregado, então posição do jogador, dinheiro etc. ficam intactos)
-    /// e cria uma cena nova só para o minijogo.
-    /// Ao fechar: descarrega a cena do minijogo, reativa tudo, restaura cursor/tempo/som
-    /// e entrega a recompensa (pontos x 0.1) na carteira do jogador.
+    /// Abre e fecha o minijogo Pânico no Display.
+    /// Ao vencer, o jogador recebe Pontos de Programação.
     /// </summary>
     public static class PanicoNoDisplayLauncher
     {
-        /// <summary>Quanto cada ponto vale em dinheiro no jogo principal (somente em caso de vitória).</summary>
-        public const float MoneyPerPoint = 0.1f;
+        // Conversão da pontuação do minijogo em PP
+        public const float ProgrammingPointsPerPoint = 0.1f;
 
         public static bool IsRunning { get; private set; }
 
-        /// <summary>Dinheiro ganho nesta sessão do minijogo, entregue ao voltar.</summary>
-        public static int PendingMoney { get; private set; }
+        // Pontos acumulados nesta sessão
+        public static int PendingProgrammingPoints { get; private set; }
 
-        /// <summary>Disparado ao voltar para o jogo principal, com o dinheiro entregue.</summary>
+        // Disparado ao fechar, informando os PP recebidos
         public static event System.Action<int> OnClosed;
 
         static Scene originScene;
         static Scene miniScene;
-        static readonly List<GameObject> disabledRoots = new List<GameObject>();
+
+        static readonly List<GameObject> disabledRoots =
+            new List<GameObject>();
 
         static CursorLockMode prevLock;
         static bool prevCursorVisible;
@@ -37,22 +35,27 @@ namespace PanicoNoDisplay
         static float prevListenerVolume = 1f;
         static bool prevListenerPause;
 
-        static void Log(string msg) => Debug.Log("[Pânico no Display] " + msg);
+        static void Log(string msg)
+        {
+            Debug.Log("[Pânico no Display] " + msg);
+        }
 
         public static void Launch()
         {
             if (IsRunning)
             {
-                Log("Launch ignorado: o minijogo já está aberto.");
+                Log("O minijogo já está aberto.");
                 return;
             }
+
             Log("Abrindo o minijogo...");
+
             IsRunning = true;
-            PendingMoney = 0;
+            PendingProgrammingPoints = 0;
 
             originScene = SceneManager.GetActiveScene();
 
-            // Guarda o estado do jogo principal
+            // Salva o estado do jogo principal
             prevLock = Cursor.lockState;
             prevCursorVisible = Cursor.visible;
             prevTimeScale = Time.timeScale;
@@ -60,12 +63,16 @@ namespace PanicoNoDisplay
             prevListenerVolume = AudioListener.volume;
             prevListenerPause = AudioListener.pause;
 
-            // "Congela" o jogo principal desativando os objetos raiz de todas as cenas carregadas
+            // Desativa temporariamente os objetos do jogo principal
             disabledRoots.Clear();
+
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
                 var sc = SceneManager.GetSceneAt(i);
-                if (!sc.isLoaded) continue;
+
+                if (!sc.isLoaded)
+                    continue;
+
                 foreach (var go in sc.GetRootGameObjects())
                 {
                     if (go.activeSelf)
@@ -76,86 +83,141 @@ namespace PanicoNoDisplay
                 }
             }
 
-            // Física igual ao Godot (60 passos por segundo)
+            // Configura o tempo e a física do minijogo
             Time.timeScale = 1f;
             Time.fixedDeltaTime = 1f / 60f;
+
             AudioListener.pause = false;
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            miniScene = SceneManager.CreateScene("PanicoNoDisplay_" + System.DateTime.Now.Ticks);
+            // Cria a cena temporária do minijogo
+            miniScene = SceneManager.CreateScene(
+                "PanicoNoDisplay_" + System.DateTime.Now.Ticks
+            );
+
             SceneManager.SetActiveScene(miniScene);
 
             var root = new GameObject("PanicoNoDisplay");
+
             SceneManager.MoveGameObjectToScene(root, miniScene);
+
             root.AddComponent<PNDGame>();
-            Log("Minijogo aberto. Jogo principal pausado (" + disabledRoots.Count + " objetos raiz desativados).");
+
+            Log("Minijogo aberto com sucesso.");
         }
 
-        /// <summary>Registra uma vitória e devolve quanto dinheiro ela vale.</summary>
+        /// <summary>
+        /// Registra a vitória e calcula os Pontos de Programação.
+        /// </summary>
         public static int RegisterVictory(int points)
         {
-            int reward = Mathf.RoundToInt(points * MoneyPerPoint);
-            PendingMoney += reward;
-            Log("Vitória com " + points + " pontos = $" + reward + " (total a receber: $" + PendingMoney + ").");
+            int reward = Mathf.Max(
+                0,
+                Mathf.RoundToInt(points * ProgrammingPointsPerPoint)
+            );
+
+            PendingProgrammingPoints += reward;
+
+            Log(
+                "Vitória! Pontuação: " + points +
+                " | Recompensa: +" + reward + " PP"
+            );
+
             return reward;
         }
 
         public static void Exit()
         {
-            if (!IsRunning) return;
-            IsRunning = false;
-            Log("Saindo do minijogo e voltando ao jogo principal...");
+            if (!IsRunning)
+                return;
 
-            // Desliga o minijogo antes de religar o jogo principal (evita 2 câmeras/EventSystems/AudioListeners)
+            IsRunning = false;
+
+            Log("Fechando minijogo...");
+
+            // Desativa os objetos do minijogo
             if (miniScene.IsValid() && miniScene.isLoaded)
             {
                 foreach (var go in miniScene.GetRootGameObjects())
+                {
                     go.SetActive(false);
+                }
             }
 
-            Time.timeScale = prevTimeScale <= 0f ? 1f : prevTimeScale;
+            // Restaura o estado do jogo principal
+            Time.timeScale = prevTimeScale <= 0f
+                ? 1f
+                : prevTimeScale;
+
             Time.fixedDeltaTime = prevFixedDelta;
+
             AudioListener.volume = prevListenerVolume;
             AudioListener.pause = prevListenerPause;
 
+            // Reativa os objetos do jogo principal
             foreach (var go in disabledRoots)
             {
-                if (go != null) go.SetActive(true);
+                if (go != null)
+                {
+                    go.SetActive(true);
+                }
             }
+
             disabledRoots.Clear();
 
+            // Restaura a cena principal
             if (originScene.IsValid() && originScene.isLoaded)
+            {
                 SceneManager.SetActiveScene(originScene);
+            }
 
+            // Descarrega a cena temporária
             if (miniScene.IsValid() && miniScene.isLoaded)
+            {
                 SceneManager.UnloadSceneAsync(miniScene);
+            }
 
+            // Restaura o cursor
             Cursor.lockState = prevLock;
             Cursor.visible = prevCursorVisible;
 
-            // Entrega a recompensa
-            int money = PendingMoney;
-            PendingMoney = 0;
-            if (money > 0)
+            // ENTREGA DOS PONTOS DE PROGRAMAÇÃO
+            int pontos = PendingProgrammingPoints;
+
+            PendingProgrammingPoints = 0;
+
+            if (pontos > 0)
             {
-                var wallet = Object.FindAnyObjectByType<PlayerWallet>();
-                if (wallet != null)
+                var manager =
+                    Object.FindAnyObjectByType<ProgrammingPointsManager>();
+
+                if (manager != null)
                 {
-                    wallet.AdicionarDinheiro(money);
-                    Log("Recompensa de $" + money + " entregue. Dinheiro atual: $" + wallet.dinheiro);
+                    manager.AdicionarPontos(pontos);
+
+                    Log(
+                        "Recompensa entregue: +" +
+                        pontos + " Pontos de Programação."
+                    );
                 }
                 else
-                    Debug.LogWarning("[Pânico no Display] PlayerWallet não encontrado para entregar $" + money);
+                {
+                    Debug.LogWarning(
+                        "[Pânico no Display] " +
+                        "ProgrammingPointsManager não encontrado!"
+                    );
+                }
             }
-
             else
             {
-                Log("Sem recompensa desta vez (só vitórias dão dinheiro).");
+                Log("Nenhum ponto recebido nesta sessão.");
             }
 
-            OnClosed?.Invoke(money);
+            OnClosed?.Invoke(pontos);
+
+            Log("Retorno ao jogo principal concluído.");
         }
     }
 }
