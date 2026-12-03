@@ -18,7 +18,7 @@ Se alguma arte aparecer borrada ou com tamanho errado: **Tools → Pânico no Di
 Menu (JOGAR / COMO JOGAR / SAIR) → cutscene (só na primeira vez, sempre pode pular) → fase.
 
 - **SAIR** no menu, **SAIR** na pausa ou **ESC** na tela de fim → volta ao jogo principal, no mesmo lugar.
-- **Vitória** → recompensa de `pontos × 0.1` em dinheiro no `PlayerWallet` ao voltar.
+- **Vitória** → recompensa de `pontos × 0.1` em Pontos de Programação (PP), entregue ao `ProgrammingPointsManager` ao voltar.
 - Para ver a cutscene de novo: apague a chave `PanicoNoDisplay_CutsceneVista` do PlayerPrefs.
 
 ## Arquivos

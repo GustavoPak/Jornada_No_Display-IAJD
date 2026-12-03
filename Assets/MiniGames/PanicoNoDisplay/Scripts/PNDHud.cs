@@ -373,10 +373,10 @@ namespace PanicoNoDisplay
             windowsSaveDialog.SetActive(false);
             pauseScreen.SetActive(false);
 
-            // Recompensa no jogo principal: cada ponto vale 0.1 de dinheiro
+            // Recompensa no jogo principal: cada ponto vale 0.1 Ponto de Programação (PP)
             int reward = PanicoNoDisplayLauncher.RegisterVictory(points);
 
-            titleLabel.text = "VITÓRIA!\nRelatório salvo antes do lab apagar!\nPontos: " + points + "\nRecompensa: $ " + reward;
+            titleLabel.text = "VITÓRIA!\nRelatório salvo antes do lab apagar!\nPontos: " + points + "\nRecompensa: +" + reward + " PP (Pontos de Programação)";
             titleLabel.color = new Color(0.2f, 1f, 0.2f);
             endScreen.SetActive(true);
             PNDUI.Select(null);

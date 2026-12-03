@@ -23,7 +23,7 @@ namespace PanicoNoDisplay
         {
             PNDUI.ColorRect("ColorRect", root, new Color(0.12549f, 0.164706f, 0.282353f, 1f));
 
-            var t = PNDUI.Label("Title", root, "PÂNICO NO LABORATÓRIO", 36, new Color(1f, 0.8f, 0.2f),
+            var t = PNDUI.Label("Title", root, "PÂNICO NO DISPLAY", 36, new Color(1f, 0.8f, 0.2f),
                 TextAlignmentOptions.Center, 6, Color.black);
             PNDUI.G(t.rectTransform, 0.5f, 0, 0.5f, 0, -250, 60, 250, 120);
             title = t.gameObject;
