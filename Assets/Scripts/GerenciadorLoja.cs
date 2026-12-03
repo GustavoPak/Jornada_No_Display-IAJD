@@ -47,24 +47,27 @@ public class GerenciadorLoja : MonoBehaviour
             if (item == null || item.desativado || item.produto == null) continue;
 
             Button novoBotao = Instantiate(botaoProdutoPrefab, content);
+            AtualizarBotao(item, novoBotao);
 
-            TMP_Text texto = novoBotao.GetComponentInChildren<TMP_Text>();
-
-            if (texto != null)
-            {
-                texto.text = item.produto.nome + " - $" + item.produto.preco;
-            }
-
-            ItemLoja itemSelecionado = item;
-
-            novoBotao.onClick.AddListener(() =>
-            {
-                ComprarProduto(itemSelecionado);
-            });
+            novoBotao.onClick.AddListener(() => ComprarProduto(item, novoBotao));
         }
     }
 
-    void ComprarProduto(ItemLoja item)
+    private void AtualizarBotao(ItemLoja item, Button botao)
+    {
+        bool comprado = item.objetoLaboratorio != null && item.objetoLaboratorio.activeSelf;
+        botao.interactable = !comprado;
+
+        TMP_Text texto = botao.GetComponentInChildren<TMP_Text>();
+        if (texto == null)
+            return;
+
+        texto.text = item.produto.nome + " - $" + item.produto.preco;
+        if (comprado)
+            texto.fontStyle |= FontStyles.Strikethrough;
+    }
+
+    void ComprarProduto(ItemLoja item, Button botao)
     {
         if (item.objetoLaboratorio == null)
         {
@@ -98,6 +101,7 @@ public class GerenciadorLoja : MonoBehaviour
             if (item.objetoLaboratorio3 != null)
                 item.objetoLaboratorio3.SetActive(true);
             //item.objetoLaboratorio4.SetActive(true);
+            AtualizarBotao(item, botao);
             Debug.Log("Compra realizada: " + item.produto.nome);
         }
         else

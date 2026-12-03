@@ -3913,13 +3913,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1605958022}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
 --- !u!1 &1605958021 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: 7207372a24b6ebd44832100d9b5709ec, type: 3}
   m_PrefabInstance: {fileID: 1605958020}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1605958022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605958021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2355f32992c478587f10e4195179f2b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MenuPcProjetos
+  jogador: {fileID: 988802588}
+  carteira: {fileID: 1780424798}
+  distanciaInteracao: 3.5
+  alcanceAbaixoDoModelo: 1.5
 --- !u!1 &1619251881
 GameObject:
   m_ObjectHideFlags: 0
@@ -4455,7 +4474,7 @@ MonoBehaviour:
   playerWallet: {fileID: 0}
   avisoTarefa: {fileID: 0}
   computadorConsertado: {fileID: 0}
-  recompensa: 100
+  recompensa: 5
   progresso: 0
   progressoMaximo: 100
   playerController: {fileID: 988802588}
@@ -4674,7 +4693,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Defeito na placa m\xE3e! Necess\xE1rio consertar.   \tPagamento: 100 R$"
+  m_text: "Defeito na placa m\xE3e! Necess\xE1rio consertar.   \tPagamento: 5 moedas"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 442cf7d54ef707d4984ec3a30f3864cf, type: 2}
   m_sharedMaterial: {fileID: 5475998806036721111, guid: 442cf7d54ef707d4984ec3a30f3864cf, type: 2}
@@ -4871,7 +4890,7 @@ MonoBehaviour:
   avisoTarefa: {fileID: 2005001100}
   placaMae: {fileID: 1770521708}
   computadorConsertado: {fileID: 1605958021}
-  recompensa: 100
+  recompensa: 5
   progresso: 0
   progressoMaximo: 100
   playerController: {fileID: 988802588}

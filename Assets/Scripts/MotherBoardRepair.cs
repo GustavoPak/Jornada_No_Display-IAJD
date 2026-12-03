@@ -10,7 +10,7 @@ public class MotherboardRepair : MonoBehaviour
     [SerializeField] private GameObject avisoTarefa;
     [SerializeField] private GameObject placaMae;
     [SerializeField] private GameObject computadorConsertado;
-    public int recompensa = 100;
+    public int recompensa = 5;
 
     public float progresso = 0f;
     public float progressoMaximo = 100f;
