@@ -289,7 +289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IniciarMinigameUnity
   jogador: {fileID: 651040662}
   distanciaInteracao: 3.5
-  minigamesDisponiveis: 0000000001000000
+  minigamesDisponiveis: 000000000100000002000000
 --- !u!1 &190917987
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,9 +1223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4e07d9f23e600893ac1eda4dfd230d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IniciarMinigameUnity
-  jogador: {fileID: 0}
-  distanciaInteracao: 10
-  minigamesDisponiveis: 00000000
 --- !u!114 &450917681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4454,6 +4451,7 @@ MonoBehaviour:
   skillCheck: {fileID: 918499906}
   playerWallet: {fileID: 0}
   avisoTarefa: {fileID: 0}
+  placaMae: {fileID: 0}
   computadorConsertado: {fileID: 0}
   recompensa: 100
   progresso: 0
