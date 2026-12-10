@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dc0823fc692a07f59d8d37bda3fe296, type: 3}
   m_Name: Mesa
   m_EditorClassIdentifier: Assembly-CSharp::ProdutoLoja
-  nome: Mesa
-  preco: 8
+  nome: "Mesa de reuni\xF5es"
+  preco: 10
   prefab: {fileID: 2946003130644534228, guid: acce79b8a90970d558fe1ac95d17b03f, type: 3}

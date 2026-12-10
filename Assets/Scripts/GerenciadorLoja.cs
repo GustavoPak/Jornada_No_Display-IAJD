@@ -22,6 +22,8 @@ public class GerenciadorLoja : MonoBehaviour
 {
     [Header("Produtos disponíveis")]
     public ItemLoja[] itens;
+    [SerializeField] private GameObject fliperama;
+    [SerializeField] private ProdutoLoja mesaReunioes;
 
     [Header("Interface da loja")]
     public Transform content;
@@ -45,6 +47,7 @@ public class GerenciadorLoja : MonoBehaviour
         foreach (ItemLoja item in itens)
         {
             if (item == null || item.desativado || item.produto == null) continue;
+            if (item.produto == mesaReunioes && (fliperama == null || !fliperama.activeSelf)) continue;
 
             Button novoBotao = Instantiate(botaoProdutoPrefab, content);
             AtualizarBotao(item, novoBotao);
@@ -62,7 +65,7 @@ public class GerenciadorLoja : MonoBehaviour
         if (texto == null)
             return;
 
-        texto.text = item.produto.nome + " - $" + item.produto.preco;
+        texto.text = item.produto.nome + " - " + item.produto.preco + " moedas";
         if (comprado)
             texto.fontStyle |= FontStyles.Strikethrough;
     }
@@ -102,6 +105,11 @@ public class GerenciadorLoja : MonoBehaviour
                 item.objetoLaboratorio3.SetActive(true);
             //item.objetoLaboratorio4.SetActive(true);
             AtualizarBotao(item, botao);
+            if (item.objetoLaboratorio == fliperama)
+            {
+                AtualizarCatalogo();
+                GetComponent<ShopUI>().MostrarAvisoMesa();
+            }
             Debug.Log("Compra realizada: " + item.produto.nome);
         }
         else

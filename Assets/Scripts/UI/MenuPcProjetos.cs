@@ -11,7 +11,7 @@ public class MenuPcProjetos : MonoBehaviour
 
     private const string NomeProjeto = "Estilizar página";
     private const int RecompensaProjeto = 10;
-    private const float DuracaoProjeto = 14f;
+    private const float DuracaoProjeto = 6f;
     private enum EstadoProjeto { Disponivel, Estilizando, Concluido }
 
     private bool menuAberto;
@@ -204,8 +204,7 @@ public class MenuPcProjetos : MonoBehaviour
                     carteira != null ? $"Duração: {DuracaoProjeto:0} segundos" : "Carteira indisponível.", descricao);
                 if (carteira != null && DesenharBotao(new Rect(394, 141, 136, 42), "Começar", Verde))
                 {
-                    fimProjeto = Time.unscaledTime + DuracaoProjeto;
-                    estadoProjeto = EstadoProjeto.Estilizando;
+                    ComecarProjeto();
                 }
                 break;
 
@@ -220,8 +219,16 @@ public class MenuPcProjetos : MonoBehaviour
             case EstadoProjeto.Concluido:
                 GUI.Label(new Rect(46, 132, 484, 31), "Projeto concluído", tituloProjeto);
                 GUI.Label(new Rect(46, 166, 484, 27), $"+{RecompensaProjeto} moedas na carteira", descricao);
+                if (DesenharBotao(new Rect(390, 141, 140, 42), "Repetir projeto", Verde))
+                    ComecarProjeto();
                 break;
         }
+    }
+
+    private void ComecarProjeto()
+    {
+        fimProjeto = Time.unscaledTime + DuracaoProjeto;
+        estadoProjeto = EstadoProjeto.Estilizando;
     }
 
     private bool DesenharBotao(Rect area, string texto, Color cor)

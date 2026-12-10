@@ -28,8 +28,23 @@ public sealed class TutorialInicial : MonoBehaviour
     private CursorLockMode bloqueioAnterior;
     private bool cursorVisivelAntes;
     private bool controleBloqueavaCursor;
+    private System.Action aoConfirmar;
 
     private void Start()
+    {
+        MostrarDialogo(titulo, instrucoes, "OK");
+    }
+
+    public void MostrarDicaMesa(System.Action abrirCatalogo)
+    {
+        enabled = true;
+        aoConfirmar = abrirCatalogo;
+        MostrarDialogo("Fliperama adquirido!",
+            "Agora precisamos de um lugar para reunir a equipe do Display. A mesa de reuniões já está na loja por 10 moedas.",
+            "Ver mesa na loja");
+    }
+
+    private void MostrarDialogo(string tituloDialogo, string mensagem, string rotulo)
     {
         var tela = new GameObject("Tela de tutorial", typeof(RectTransform),
             typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -65,19 +80,20 @@ public sealed class TutorialInicial : MonoBehaviour
         Decorar("Linha superior", painel.transform, 0, 140, 712, 4, menta);
 
         var fonte = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        var cabecalho = CriarTexto("Título", painel.transform, fonte, titulo, 28, FontStyle.Bold,
+        var cabecalho = CriarTexto("Título", painel.transform, fonte, tituloDialogo, 28, FontStyle.Bold,
             new Vector2(442, 72), 78);
         cabecalho.rectTransform.anchoredPosition = new Vector2(106, 78);
         cabecalho.alignment = TextAnchor.MiddleLeft;
-        var corpo = CriarTexto("Instruções", painel.transform, fonte, instrucoes, 19, FontStyle.Normal,
+        var corpo = CriarTexto("Instruções", painel.transform, fonte, mensagem, 19, FontStyle.Normal,
             new Vector2(442, 94), -5);
         corpo.rectTransform.anchoredPosition = new Vector2(106, -5);
         corpo.alignment = TextAnchor.MiddleLeft;
         corpo.color = new Color32(214, 231, 231, 255);
 
         var imagemBotao = CriarImagem("OK", painel.transform, Color.white);
-        imagemBotao.rectTransform.sizeDelta = new Vector2(122, 42);
-        imagemBotao.rectTransform.anchoredPosition = new Vector2(266, -94);
+        float larguraBotao = rotulo == "OK" ? 122f : 220f;
+        imagemBotao.rectTransform.sizeDelta = new Vector2(larguraBotao, 42);
+        imagemBotao.rectTransform.anchoredPosition = new Vector2(327f - larguraBotao / 2f, -94);
 
         var botao = imagemBotao.gameObject.AddComponent<Button>();
         botao.targetGraphic = imagemBotao;
@@ -90,7 +106,7 @@ public sealed class TutorialInicial : MonoBehaviour
         botao.onClick.AddListener(Confirmar);
         botaoOk = botao;
         botaoOk.interactable = false;
-        CriarTexto("Rótulo", botao.transform, fonte, "OK", 23, FontStyle.Bold,
+        CriarTexto("Rótulo", botao.transform, fonte, rotulo, 23, FontStyle.Bold,
             imagemBotao.rectTransform.sizeDelta, 0).color = new Color32(13, 42, 28, 255);
 
         janela = tela;
@@ -135,7 +151,9 @@ public sealed class TutorialInicial : MonoBehaviour
         botaoOk.interactable = false;
         if (somConfirmacao != null)
         {
-            var som = gameObject.AddComponent<AudioSource>();
+            if (!TryGetComponent<AudioSource>(out var som))
+                som = gameObject.AddComponent<AudioSource>();
+
             som.playOnAwake = false;
             som.ignoreListenerPause = true;
             som.spatialBlend = 0f;
@@ -147,7 +165,9 @@ public sealed class TutorialInicial : MonoBehaviour
     private IEnumerator Fechar()
     {
         yield return Animar(1f, 0f, 0.20f);
+        var acao = aoConfirmar;
         enabled = false;
+        acao?.Invoke();
     }
 
     private IEnumerator Animar(float inicio, float fim, float duracao)
@@ -172,6 +192,7 @@ public sealed class TutorialInicial : MonoBehaviour
             return;
 
         StopAllCoroutines();
+        aoConfirmar = null;
         Destroy(janela);
         janela = null;
 
